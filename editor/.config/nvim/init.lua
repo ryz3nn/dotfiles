@@ -26,6 +26,10 @@ opt.smartcase = true
 opt.incsearch = true
 opt.hlsearch = true
 
+-- Word wrap
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+
 -- Use ripgrep for :grep if available
 if vim.fn.executable("rg") == 1 then
   opt.grepprg = "rg --vimgrep --smart-case"
