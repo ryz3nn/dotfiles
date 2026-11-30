@@ -202,7 +202,13 @@ map("n", "<leader>cc", "<cmd>cclose<CR>", { desc = "Close quickfix list" })
 
 -- Diagnostics
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show line diagnostic" })
-map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
+map("n", "<leader>q", function()
+  if vim.fn.win_gettype() == "loclist" or vim.fn.getloclist(0, { winid = 0 }).winid ~= 0 then
+    vim.cmd.lclose()
+  else
+    vim.diagnostic.setloclist()
+  end
+end, { desc = "Toggle diagnostics list" })
 
 -- ============================================================================
 -- 5. DIAGNOSTICS & LSP (CLANGD)
