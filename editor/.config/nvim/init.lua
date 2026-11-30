@@ -39,6 +39,15 @@ end
 -- UI & splits (sharp borders everywhere)
 opt.termguicolors = true
 opt.winborder = "single"
+opt.fillchars:append({
+  horiz = "━",
+  horizup = "┻",
+  horizdown = "┳",
+  vert = "┃",
+  vertleft = "┫",
+  vertright = "┣",
+  verthoriz = "╋",
+})
 opt.signcolumn = "yes"
 opt.cursorline = true
 -- opt.colorcolumn = "80"
@@ -178,10 +187,10 @@ map("n", "<C-k>", "<C-w>k", { desc = "Move to upper window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
 
 -- Resize windows
-map("n", "<C-Up>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
-map("n", "<C-Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
-map("n", "<C-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
-map("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
+map("n", "<Up>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
+map("n", "<Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
 
 -- Buffers
 map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
