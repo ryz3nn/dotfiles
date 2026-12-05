@@ -9,6 +9,7 @@
 		../../modules/cron.nix	
 		../../modules/amdgpu.nix	
 		../../modules/obs.nix	
+		../../modules/secure-boot.nix
 	];
 	
 	networking.hostName = "amd-pc";

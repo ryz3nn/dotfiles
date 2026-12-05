@@ -21,7 +21,7 @@
     };
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v0.4.2";
+      url = "git+https://github.com/nix-community/lanzaboote.git?ref=refs/tags/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -33,6 +33,7 @@
         system = "x86_64-linux";
         specialArgs = {inherit inputs; };
         modules = [
+          inputs.lanzaboote.nixosModules.lanzaboote
           ./host/amd-pc
           home-manager.nixosModules.home-manager
           {
