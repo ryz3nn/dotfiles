@@ -1,22 +1,14 @@
+{ ... }:
+{
+  services.displayManager.ly = {
+    enable = true;
 
-{ config, pkgs, ... }: {
-  services.greetd = {
-  enable = true;
-  settings = {
-    default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
-        user = "greeter";
-      };
-    };
-    };
+    # Niri is Wayland-only, so drop ly's X11 session support to keep it light.
+    x11Support = false;
 
-    systemd.services.greetd.serviceConfig = {
-      Type = "idle";
-      StandardInput = "tty";
-      StandardOutput = "tty";
-      StandardError = "journal";
-      TTYReset = true;
-      TTYVHangup = true;
-      TTYVTDisallocate = true;
-      };
-  }
+    settings = {
+      # Mask typed password characters with `*`.
+      asterisk = "*";
+    };
+  };
+}
