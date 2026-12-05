@@ -47,16 +47,15 @@
       htop	
       nix-search-cli
       papirus-icon-theme
-      adwaita-icon-theme
       cloudflare-warp
       steam-run
       mesa-demos
       busybox
+      sbctl
   ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
-    cozette
     courier-prime
     font-awesome
   ];
