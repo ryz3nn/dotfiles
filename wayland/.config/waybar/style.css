@@ -1,0 +1,80 @@
+* {
+    font-family: "JetBrains Mono";
+    font-size: 13px;
+}
+
+window#waybar {
+    background: #111111;
+    color: #eeeeee;
+}
+
+#workspaces {
+    margin-left: 8px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: #666666;
+    background: transparent;
+    border: none;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#cpu,
+#memory,
+#pulseaudio {
+    padding: 0 8px;
+}
+
+/* vertical separators */
+#memory {
+    border-left: 1px solid #444444;
+}
+
+#pulseaudio {
+    border-left: 1px solid #444444;
+    margin-right: 8px;
+}
+
+#custom-tomat {
+  padding: 0 10px;
+  margin: 0 5px;
+  border-radius: 5px;
+}
+
+#custom-tomat.work {
+  background-color: #ff6b6b;
+  color: #ffffff;
+}
+
+#custom-tomat.work-paused {
+  background-color: #ff9999;
+  color: #ffffff;
+}
+
+#custom-tomat.break {
+  background-color: #4ecdc4;
+  color: #ffffff;
+}
+
+#custom-tomat.break-paused {
+  background-color: #7dd3db;
+  color: #ffffff;
+}
+
+#custom-tomat.long-break {
+  background-color: #45b7d1;
+  color: #ffffff;
+}
+
+#custom-tomat.long-break-paused {
+  background-color: #74c0db;
+  color: #ffffff;
+}

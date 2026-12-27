@@ -1,0 +1,26 @@
+{
+  "colorScheme": "light",
+  "model": "Gemini Helium (XHigh)",
+  "permissions": {
+    "allow": [
+      "command(find . -maxdepth 3 -not -path '*/.git*' -not -path './build/*')"
+    ],
+    "deny": [
+      "write_file(src/)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "trustedWorkspaces": [
+    "/home/derek",
+    "/home/derek/dotfiles",
+    "/home/derek/projects/game",
+    "/home/derek/projects/ryzc",
+    "/home/derek/dotfiles/agents",
+    "/home/derek/projects/jxjh",
+    "/home/derek/dotfiles/editor"
+  ]
+}

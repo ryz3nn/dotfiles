@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+  ],
+  "permission": {
+    "edit": {
+      "*": "allow",
+      "src/**": "deny"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "lsp": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "bash": "allow"
+  },
+  "external_directory": {
+    "~/": "allow"
+  }
+}

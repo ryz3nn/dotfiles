@@ -1,0 +1,16 @@
+{
+  "deny-write-src": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.gemini/config/deny-write-src.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
