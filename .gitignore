@@ -1,2 +1,18 @@
-agents/.gemini/antigravity-cli/antigravity-oauth-token
+# Antigravity / Gemini OAuth tokens (any variant)
+agents/.gemini/antigravity-cli/antigravity-oauth-token*
+
+# Antigravity CLI: ignore runtime state, allowlist config & scripts only
+agents/.gemini/antigravity-cli/*
+!agents/.gemini/antigravity-cli/settings.json
+!agents/.gemini/antigravity-cli/statusline.sh
+!agents/.gemini/antigravity-cli/skills
+
+# Antigravity shared config: ignore runtime state, allowlist config & scripts only
+agents/.gemini/config/*
+!agents/.gemini/config/config.json
+!agents/.gemini/config/deny-write-src.py
+!agents/.gemini/config/hooks.json
+!agents/.gemini/config/skills
+
+# Opencode accounts
 agents/.config/opencode/antigravity-accounts.json

@@ -1,9 +1,18 @@
 {
   "colorScheme": "light",
-  "model": "Gemini Helium (XHigh)",
+  "model": "Gemini Helium (High)",
   "permissions": {
     "allow": [
-      "command(find . -maxdepth 3 -not -path '*/.git*' -not -path './build/*')"
+      "command(find . -maxdepth 3 -not -path '*/.git*' -not -path './build/*')",
+      "read_file(/nix/store)",
+      "read_file(/nix/var/nix/profiles)",
+      "read_file(/run/current-system)",
+      "command(ls)",
+      "command(echo)",
+      "command(find . -maxdepth 3 -not -path '*/.*' -not -path './build/*')",
+      "command(find src -maxdepth 3 2\u003e/dev/null)",
+      "command(git log)",
+      "command(readlink)"
     ],
     "deny": [
       "write_file(src/)"
@@ -14,6 +23,7 @@
     "command": "~/.gemini/antigravity-cli/statusline.sh",
     "enabled": true
   },
+  "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/home/derek",
     "/home/derek/dotfiles",
@@ -21,6 +31,7 @@
     "/home/derek/projects/ryzc",
     "/home/derek/dotfiles/agents",
     "/home/derek/projects/jxjh",
-    "/home/derek/dotfiles/editor"
+    "/home/derek/dotfiles/editor",
+    "/home/nixos/dotfiles"
   ]
 }
