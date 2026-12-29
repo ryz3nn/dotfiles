@@ -420,7 +420,11 @@ require("lazy").setup({
             follow = true,
             exclude = { "*.o", "*.out" },
           },
+          grep_word = {
+            hidden = true,
+          },
           explorer = {
+            hidden = true,
             actions = {
               explorer_quit = {
                 desc = "Close explorer or force quit",
