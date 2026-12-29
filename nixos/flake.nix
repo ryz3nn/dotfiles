@@ -24,10 +24,15 @@
       url = "git+https://github.com/nix-community/lanzaboote.git?ref=refs/tags/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # 1. Capture inputs here using `@inputs`
-  outputs = { self, nixpkgs, home-manager, bluevein, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, bluevein, nixos-wsl, ... }@inputs: {
     nixosConfigurations = {
       amd-pc = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -63,6 +68,22 @@
             # 2. Pass inputs here as well
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.derek = import ./modules/home.nix;
+          }
+        ];
+      };
+
+      wsl = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          nixos-wsl.nixosModules.default
+          ./host/wsl
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.derek = import ./modules/home-wsl.nix;
           }
         ];
       };

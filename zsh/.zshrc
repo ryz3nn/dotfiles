@@ -169,9 +169,11 @@ alias modupdate="vim $HOME/dotfiles/scripts/install.sh"
 alias pc='git -C ~/dotfiles add -A && sudo nixos-rebuild switch --flake /home/derek/dotfiles/nixos#amd-pc'
 alias pc-test='git -C ~/dotfiles add -A && sudo nixos-rebuild test --flake /home/derek/dotfiles/nixos#amd-pc'
 alias lap='git -C ~/dotfiles add -A && sudo nixos-rebuild switch --flake /home/derek/dotfiles/nixos#laptop'
+alias wsl='git -C ~/dotfiles add -A && sudo nixos-rebuild switch --flake /home/derek/dotfiles/nixos#wsl'
 
 alias clean='sudo nix-collect-garbage --delete-older-than 2d'
 alias home='$EDITOR ~/dotfiles/nixos/modules/home.nix'
+alias homew='$EDITOR ~/dotfiles/nixos/modules/home-wsl.nix'
 alias nixs="nix-search"
 alias dev="nix develop --profile .dev-profile -c zsh"
 alias zed="steam-run ~/.local/opt/zed.app/bin/zed"
